@@ -28,11 +28,7 @@ export default function AlertsScreen() {
           </Text>
           <Text style={styles.statusDescription}>
             {activeAlerts.length > 0 
-<<<<<<< HEAD
               ? `${activeAlerts.length} variação(ões) detectada(s) nos sensores.` 
-=======
-              ? ${activeAlerts.length} variação(ões) detectada(s) nos sensores. 
->>>>>>> ed288024644e827e899d492a39c4225fc47bdd99
               : "Nenhuma ameaça térmica ou de barramento de energia ativa."}
           </Text>
         </View>
