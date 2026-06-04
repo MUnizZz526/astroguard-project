@@ -80,7 +80,11 @@ export default function SensorsScreen() {
             <Text style={styles.gaugeLabel}>TETO TÉRMICO</Text>
             <Text style={styles.gaugeValue}>{maxTemp}°C</Text>
             <View style={styles.miniBarBg}>
+<<<<<<< HEAD
               <View style={[styles.miniBarFill, { width: `${Math.min(Math.max(parseFloat(maxTemp) || 0, 0), 100)}%`, backgroundColor: '#38BDF8' }]} />
+=======
+              <View style={[styles.miniBarFill, { width: ${Math.min(Math.max(parseFloat(maxTemp) || 0, 0), 100)}%, backgroundColor: '#38BDF8' }]} />
+>>>>>>> ed288024644e827e899d492a39c4225fc47bdd99
             </View>
           </View>
 
@@ -90,7 +94,11 @@ export default function SensorsScreen() {
             <Text style={styles.gaugeLabel}>CORTE CRÍTICO</Text>
             <Text style={styles.gaugeValue}>{minEnergy}%</Text>
             <View style={styles.miniBarBg}>
+<<<<<<< HEAD
               <View style={[styles.miniBarFill, { width: `${Math.min(Math.max(parseFloat(minEnergy) || 0, 0), 100)}%`, backgroundColor: '#F59E0B' }]} />
+=======
+              <View style={[styles.miniBarFill, { width: ${Math.min(Math.max(parseFloat(minEnergy) || 0, 0), 100)}%, backgroundColor: '#F59E0B' }]} />
+>>>>>>> ed288024644e827e899d492a39c4225fc47bdd99
             </View>
           </View>
         </View>

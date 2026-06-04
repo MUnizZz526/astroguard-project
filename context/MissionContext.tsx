@@ -79,8 +79,13 @@ export function MissionProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const alerts: string[] = [];
+<<<<<<< HEAD
     if (data.temperature > thresholds.maxTemp) alerts.push(`Variação térmica excedeu ${thresholds.maxTemp}°C.`);
     if (data.energyLevel < thresholds.minEnergy) alerts.push(`Bateria abaixo de ${thresholds.minEnergy}%.`);
+=======
+    if (data.temperature > thresholds.maxTemp) alerts.push(Variação térmica excedeu ${thresholds.maxTemp}°C.);
+    if (data.energyLevel < thresholds.minEnergy) alerts.push(Bateria abaixo de ${thresholds.minEnergy}%.);
+>>>>>>> ed288024644e827e899d492a39c4225fc47bdd99
     setActiveAlerts(alerts);
   }, [data, thresholds]);
 
