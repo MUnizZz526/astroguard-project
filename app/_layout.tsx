@@ -15,14 +15,16 @@ function RootLayoutProtected() {
   const [isLogged, setIsLogged] = useState(false);
   const [checking, setChecking] = useState(true);
 
+  // Monitora a sessão local (AsyncStorage) e o estado global (Contexto)
   useEffect(() => {
     async function checkSession() {
       try {
         const storedSession = await AsyncStorage.getItem('@AstroGuard:session');
+        
         if (storedSession || user) {
           setIsLogged(true);
         } else {
-          setIsLogged(false);
+          setIsLogged(false); 
         }
       } catch (e) {
         setIsLogged(false);
@@ -33,20 +35,27 @@ function RootLayoutProtected() {
     checkSession();
   }, [user, segments]);
 
+  // Sistema tático de redirecionamento de rotas
   useEffect(() => {
     if (checking || isLoadingSession) return;
 
-    const inTabsGroup = segments[0] === '(tabs)';
+    const currentSegment = segments?.[0];
+    const inTabsGroup = currentSegment === '(tabs)';
+    
+    // Converte para string comum para evitar que o TypeScript reclame de rotas inválidas
+    const isProtectedArea = inTabsGroup || !currentSegment || String(currentSegment).trim() === '';
 
-    if (!isLogged && inTabsGroup) {
+    // 1. Se não estiver logado e tentar acessar a área protegida, barra e joga pro login
+    if (!isLogged && isProtectedArea) {
       router.replace('/login');
     } 
-  
-    else if (isLogged && segments[0] === 'login') {
+    // 2. Se já estiver logado e tentar voltar para a tela de login, joga para dentro do app
+    else if (isLogged && currentSegment === 'login') {
       router.replace('/(tabs)');
     }
   }, [isLogged, checking, isLoadingSession, segments]);
 
+  // Tela de carregamento estilizada do AstroGuard
   if (isLoadingSession || checking) {
     return (
       <View style={{ flex: 1, backgroundColor: '#070A12', justifyContent: 'center', alignItems: 'center' }}>
@@ -57,8 +66,17 @@ function RootLayoutProtected() {
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="login" />
-      <Stack.Screen name="(tabs)" />
+      <Stack.Screen 
+        name="login" 
+        options={{ animation: 'fade' }} 
+      />
+      <Stack.Screen 
+        name="(tabs)" 
+        options={{ 
+          headerShown: false,
+          animation: 'fade' 
+        }} 
+      />
     </Stack>
   );
 }
