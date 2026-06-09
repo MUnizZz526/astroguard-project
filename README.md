@@ -7,7 +7,7 @@
 
 ---
 
-## 📊 Status do Projeto & Badges
+##  Status do Projeto & Badges
 ![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen?style=flat-square)
 ![Expo](https://img.shields.io/badge/Expo_Go-Compat%C3%ADvel-000020?style=flat-square&logo=expo)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict_Safe-3178C6?style=flat-square&logo=typescript)
@@ -21,7 +21,6 @@ O **AstroGuard** é uma plataforma inteligente móvel de análise preditiva volt
 ---
 
 ## Equipe
-*(Atenção: De acordo com o regulamento oficial estabelecido pela FIAP, o limite máximo permitido é de até 3 integrantes por grupo. Grupos com mais integrantes terão a nota zerada automaticamente)*
 
 * **Cauã Muniz1** — RM566527 — Turma: 2CCPH
 * **Rafael Ferreira** — RM563285 — Turma: 2CCPH
@@ -78,6 +77,10 @@ O projeto foi construído utilizando a stack mobile mais moderna do ecossistema 
 * Ionicons Vector Pack
 
 ---
+## Video
+link: https://www.youtube.com/watch?v=bC2j1zL35yU
+
+
 
 ## Como Executar
 
@@ -98,3 +101,15 @@ npm install
 Inicie o servidor do Metro Bundler limpando rigorosamente o cache profundo:
 
 npx expo start
+
+```
+---
+Licença
+Este projeto foi desenvolvido estritamente para fins de avaliação académica, integrado na disciplina de Cross-Platform Application Development do 2º Ano de Ciência da Computação da FIAP 2026.
+
+Copyright © 2026 AstroGuard Project. Todos os direitos reservados.
+
+
+
+
+
